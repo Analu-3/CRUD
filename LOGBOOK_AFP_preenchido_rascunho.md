@@ -352,8 +352,8 @@ Cada ciclo tem sua própria seção abaixo, já com o modelo. Se precisar de esp
 
 | | |
 |---|---|
-| **Nome do estudante** | _…_ |
-| **Data de realização** | _…_ |
+| **Nome do estudante** | _Ana Lúcia Mendonça Castelo Branco_ |
+| **Data de realização** | _2 de dezembro de 2026_ |
 | **Unidade curricular** | Algoritmos e Programação |
 | **Professor(a)** | Rondineli Seba Salomão |
 
@@ -397,42 +397,55 @@ Cada ciclo tem sua própria seção abaixo, já com o modelo. Se precisar de esp
 *AV Qualis — Grupo 2 | Sábado 21/11, 23h59*
 
 **3a. O que descobri que mudou minha compreensão do problema (mínimo 2 achados, com objeto de conhecimento associado):**
+Achado 1 — A organização dos dados influencia diretamente a segurança das operações.
+No início, eu pensava em guardar cada informação em uma lista separada. Ao analisar a versão refatorada, percebi que isso exige manter todas as listas sincronizadas: o mesmo gato precisa ocupar a mesma posição em cada uma. Na versão atual, cada gato é um dicionário e todos os dicionários ficam dentro da lista gatos. Assim, nome, idade, sexo, cor, local e adotante permanecem associados ao mesmo registro.
+Objeto de conhecimento: listas, dicionários, chave e valor, estrutura de dados composta.
+
+Achado 2 — A validação precisa acontecer antes de alterar os dados.
+Percebi que não basta receber uma informação: é necessário verificar se ela está no formato esperado. A função ler_valor() usa strip() para retirar espaços nas extremidades, impede campos vazios, verifica se a idade contém apenas dígitos e transforma o sexo em maiúsculo antes de aceitar somente M ou F. Isso reduz a possibilidade de armazenar dados inválidos e evita que erros sejam propagados para as outras operações.
 
 
 **3b. Desvio em relação ao Campo 02 (ao menos 1 — causa técnica):**
-- **Desvio:** [PREENCHER até 21/11: algo que você planejou no Campo 02 e não aconteceu, com a causa técnica. Não vale "falta de tempo".]
-- **Causa técnica:** [PREENCHER]
+- **Desvio:** [No dimensionamento inicial, planejei trabalhar com seis listas paralelas limitadas a cinco posições. A versão atual do programa utiliza uma lista dinâmica de dicionários, sem esse limite, e uma matriz CAMPOS para organizar os campos do cadastro.]
+- **Causa técnica:** [As listas paralelas exigem que cada operação de inclusão, alteração e exclusão mantenha a mesma posição correspondente em todas as listas. Se uma posição for removida ou atualizada incorretamente, os dados de um gato podem ficar associados a outro. A estrutura com lista de dicionários agrupa os atributos no mesmo registro e reduz esse risco. A mudança exigiu reorganizar a forma de acessar os dados, passando de índices para chaves, como gato["nome"].]
 
 **3c. Decisão de ajuste (ao menos 1) com justificativa e fonte:**
 - **Decisão:**
-- **Fonte:** 
+- Utilizar uma lista dinâmica chamada gatos, armazenando cada gato em um dicionário com identificador próprio. Também centralizei os campos na matriz CAMPOS, com chave, rótulo e tipo de validação. Para localizar um cadastro, a função buscar_gato() percorre a lista e compara o ID informado com gato["id"].
+- **Fonte:**
+- Allen B. Downey, Pense em Python, capítulos sobre listas, dicionários e iteração (especialmente capítulos 10 e 11); aplicação observada no próprio crud_gatinhos2.py.
 
 **Objeto de conhecimento mobilizado nesta decisão:**
+- estruturas de dados compostas (lista de dicionários), busca linear, identificadores e modularização por funções.
 
 ### 🧩 CAMPO 04 — Interação com IA
 *AV Qualis — Grupo 2 | Sábado 21/11, 23h59 | OBRIGATÓRIO*
 
 > **Obrigatório e avaliado. Print sem análise crítica = devolução imediata. Reproduzir a IA sem questionamento = reprovado.**
 
-**4a. Ferramenta:**  **Data:** 
+**4a. Ferramenta:** ChatGPT  **Data:** 02/12/2026
 
 **4b. Pergunta formulada (transcrita integralmente):**
+“Analise meu sistema de adoção de gatos em Python. Ele utiliza uma lista de dicionários, uma matriz chamada CAMPOS e um dicionário MENU que associa opções às funções. Explique como essas estruturas funcionam juntas, como a função buscar_gato encontra um cadastro pelo ID e quais validações são realizadas em ler_valor. Aponte também possíveis limitações ou pontos que eu deveria testar, sem alterar o código automaticamente.”
 
 
 
 **4c. Resposta da IA (resumida em parágrafo):**
+A análise explicou que a lista gatos armazena os cadastros e que cada elemento é um dicionário, no qual as chaves identificam os atributos de cada gato. A matriz CAMPOS centraliza os nomes das chaves, os rótulos exibidos e os tipos de validação, sendo percorrida pelas funções de cadastro, listagem e atualização. A função buscar_gato() recebe o ID como texto, verifica se ele contém apenas dígitos, converte para inteiro e percorre a lista até encontrar o dicionário cujo ID corresponde ao informado. A função ler_valor() impede campos vazios, valida idade e sexo e permite manter o valor atual durante uma atualização. A IA também apontou que seria importante testar IDs inexistentes, entradas vazias, exclusão, atualização e os limites das validações.
 
 
 **4d. O que aceitei — com referência ao objeto de conhecimento do componente:**
+Aceitei a explicação sobre a relação entre lista e dicionário, pois ela corresponde à estrutura real do programa: gatos é uma lista e cada gato é um dicionário. Também aceitei que a busca pelo ID é uma busca linear, porque a função buscar_gato() percorre os elementos com for e compara gato["id"] com o número convertido. Aceitei a importância de validar entradas antes de armazená-las, pois a função ler_valor() utiliza condicionais e repetição para impedir valores vazios ou fora dos formatos previstos.
+Objetos de conhecimento: listas, dicionários, busc
 
 
 
 **4e. O que questionei ou descartei — com argumento técnico ou fonte:**
 
-> 1.
-> 2. 
-> 3. 
-> 4. 
+> 1.Não considerei que a validação da idade esteja completa para qualquer regra de negócio. isdigit() impede letras e números negativos, mas aceita 0; se a regra exigir idade maior que zero, será necessário acrescentar uma condição específica.
+> 2.A validação do sexo aceita apenas M ou F, mas essa é uma regra definida pelo projeto. Não se deve afirmar que ela atende a todos os possíveis cadastros sem confirmar os requisitos do sistema.
+> 3.A função buscar_gato() faz busca linear, percorrendo a lista até encontrar o ID. Isso funciona para um catálogo pequeno, mas pode ficar menos eficiente em uma quantidade muito grande de registros. Um dicionário indexado pelo ID poderia ser avaliado em uma evolução futura.
+> 4.A IA não substitui a execução de testes. É necessário testar no próprio programa situações como ID inexistente, ID com letras, campos vazios, tentativa de adotar um gato já adotado e cancelamento de exclusão. A decisão deve ser confirmada pelo comportamento observado, não apenas pela explicação da IA.
 
 ## 🟠 CICLO 05 — 09/09 — Condicionais aninhadas e operadores lógicos
 
@@ -447,15 +460,16 @@ Cada ciclo tem sua própria seção abaixo, já com o modelo. Se precisar de esp
 </details>
 
 #### Registro do Ciclo 05 — 09/09
-1. **Desafio do ciclo (em 1 frase):**
-2. **O que implementei (commits / arquivos / links):** 
-3. **Objeto(s) de conhecimento mobilizado(s):**
+1. **Desafio do ciclo (em 1 frase):** Utilizar condições simples e aninhadas para controlar as regras de cadastro, atualização, exclusão e adoção dos gatos.
+3. **O que implementei (commits / arquivos / links):** No arquivo crud_gatinhos2.py, organizei as regras nas funções ler_valor(), atualizar(), excluir() e adotar(). O programa verifica entradas e situações antes de executar cada operação. O histórico de commits não foi fornecido, portanto não informo um hash ou mensagem de commit.
+4. **Objeto(s) de conhecimento mobilizado(s):** Estruturas condicionais if, elif e else; operadores relacionais == e !=; operadores lógicos; valores booleanos; validação de entrada. Na função adotar(), a condição gato["adotante"] != "" verifica se o gato já possui adotante. Na função excluir(), a condição confirma == "S" determina se o cadastro será removido.
 
-4. **Desvio ou erro encontrado + causa técnica:**
-5. **Decisão de ajuste + fonte:**
-   - **Caso de teste:** 
-6. **Feedback recebido e o que mudei:** 
-7. **Próximo passo:** 
+5. **Desvio ou erro encontrado + causa técnica:** Um ponto que exige atenção é a diferença entre comparar texto e número. O ID digitado chega como str; por isso, a função buscar_gato() verifica texto.isdigit() e depois utiliza int(texto) para comparar com o ID numérico armazenado. Sem a conversão, a comparação entre "1" e 1 seria falsa, pois são tipos diferentes.
+6. **Decisão de ajuste + fonte:** Centralizei as verificações em condições próximas das operações. Antes de registrar uma adoção, verifico se o campo adotante está vazio; antes de excluir, solicito confirmação. Essa escolha evita executar uma ação quando a regra de negócio não é atendida.
+Fonte: Downey, Pense em Python, capítulo 5, sobre condicionais e expressões booleanas; código crud_gatinhos2.py.
+   - **Caso de teste:** Entrada: selecionar “Registrar adoção”, informar um ID existente de gato disponível e digitar o nome do adotante. Resultado esperado: o nome deve ser salvo em gato["adotante"] e o programa deve informar que a adoção foi registrada. Resultado a confirmar na execução: a mensagem de sucesso e a situação “JÁ ADOTADO” ao listar o gato.
+7. **Feedback recebido e o que mudei:** 
+8. **Próximo passo:** Aplicar laços de repetição para percorrer os cadastros, repetir entradas inválidas e manter o menu funcionando até a opção de saída.
 
 ## 🟠 CICLO 06 — 30/09 — Devolutiva da P1 + repetição: `for`, `while`, `break`, `continue`
 
@@ -469,11 +483,12 @@ Cada ciclo tem sua própria seção abaixo, já com o modelo. Se precisar de esp
 </details>
 
 #### Registro do Ciclo 06 — 30/09
-1. **Desafio do ciclo (em 1 frase):** 
-2. **O que implementei (commits / arquivos / links):**
-3. **Objeto(s) de conhecimento mobilizado(s):** 
-4. **Desvio ou erro encontrado + causa técnica:**
-5. **Decisão de ajuste + fonte:** 
+1. **Desafio do ciclo (em 1 frase):** Utilizar for e while de acordo com a necessidade de percorrer coleções ou repetir operações até que uma condição seja atendida.
+2. **O que implementei (commits / arquivos / links):** No crud_gatinhos2.py, utilizei while True no menu principal e nas funções de validação ler_valor() e pedir_adotante(). Usei for para percorrer a matriz CAMPOS, os registros da lista gatos e as opções do dicionário MENU.
+3. **Objeto(s) de conhecimento mobilizado(s):** Laços de repetição for e while; condição de parada; break; continue; iteração sobre listas, matrizes e dicionários. O for percorre uma quantidade de elementos determinada pela coleção. O while repete enquanto a condição permitir ou até ocorrer um break.
+4. **Desvio ou erro encontrado + causa técnica:** Um risco do uso de while True é criar repetição infinita caso não exista uma saída. No menu, a saída é controlada pela opção "6", que executa break. Nas validações, o laço só termina quando uma entrada válida é recebida ou quando o valor atual é mantido com Enter durante a atualização. É importante testar todas essas condições para evitar que o usuário fique preso em uma repetição.
+5. **Decisão de ajuste + fonte:** Escolhi for para percorrer CAMPOS e gatos, pois preciso visitar os elementos de uma coleção. Escolhi while para o menu e para validações, pois não sei quantas tentativas o usuário fará antes de informar uma opção válida. O break encerra o menu quando a opção de saída é escolhida.
+Fonte: Downey, Pense em Python, capítulo 7, sobre iteração; código crud_gatinhos2.py.
 6. **Feedback recebido (inclui devolutiva da P1) e o que mudei:** [PREENCHER: o que você errou na P1 e qual conceito faltava. Só você sabe; guarde para o Campo 07c.]
 7. **Próximo passo:** 
 
@@ -489,11 +504,12 @@ Cada ciclo tem sua própria seção abaixo, já com o modelo. Se precisar de esp
 </details>
 
 #### Registro do Ciclo 07 — 07/10
-1. **Desafio do ciclo (em 1 frase):** _…_
-2. **O que implementei (commits / arquivos / links):** _…_
-3. **Objeto(s) de conhecimento mobilizado(s):** _…_
-4. **Desvio ou erro encontrado + causa técnica:** _…_
-5. **Decisão de ajuste + fonte:** _…_
+1. **Desafio do ciclo (em 1 frase):** _Armazenar vários cadastros de gatos em uma lista dinâmica e percorrer seus elementos para realizar operações de consulta e manutenção._
+2. **O que implementei (commits / arquivos / links):** _No crud_gatinhos2.py, utilizei gatos = [] para armazenar os cadastros. A função cadastrar() adiciona cada dicionário com gatos.append(gato), listar() percorre a lista e excluir() remove o registro encontrado com gatos.remove(gato)._
+3. **Objeto(s) de conhecimento mobilizado(s):** _Lista; lista dinâmica; índice e elemento; iteração com for; operações append() e remove(); função len() para verificar se a lista está vazia. A lista é adequada porque a quantidade de gatos pode aumentar ou diminuir durante o uso do sistema._
+4. **Desvio ou erro encontrado + causa técnica:** _Na versão inicial descrita no Campo 02, as informações estavam distribuídas em listas paralelas, o que exigia manter os índices sincronizados. A versão atual evita esse problema agrupando os atributos de cada gato em um dicionário. Outro cuidado é não remover elementos de uma lista enquanto se percorre a mesma lista com for, pois a alteração dos índices pode fazer com que elementos sejam pulados. No código atual, a função excluir() primeiro localiza o objeto e depois o remove diretamente._
+5. **Decisão de ajuste + fonte:** _Utilizar uma lista dinâmica de dicionários, em vez de listas paralelas com limite fixo. Assim, append() insere um novo gato e remove() exclui o objeto localizado, sem precisar remover a mesma posição de várias listas.
+Fonte: Downey, Pense em Python, capítulo 10, sobre listas; código crud_gatinhos2.py._
 6. **Feedback recebido e o que mudei:** _…_
 7. **Próximo passo:** _…_
 
@@ -510,11 +526,12 @@ Cada ciclo tem sua própria seção abaixo, já com o modelo. Se precisar de esp
 </details>
 
 #### Registro do Ciclo 08 — 14/10
-1. **Desafio do ciclo (em 1 frase):** _…_
-2. **O que implementei (commits / arquivos / links):** _…_
-3. **Objeto(s) de conhecimento mobilizado(s):** _…_
-4. **Desvio ou erro encontrado + causa técnica:** _…_
-5. **Decisão de ajuste + fonte:** _…_
+1. **Desafio do ciclo (em 1 frase):** _Organizar cada cadastro como um dicionário, localizar gatos por identificador e utilizar uma matriz para centralizar os campos do sistema._
+2. **O que implementei (commits / arquivos / links):** _No crud_gatinhos2.py, cada gato é armazenado em um dicionário com as chaves id, adotante, nome, idade, sexo, cor e local. A função buscar_gato() percorre a lista e procura o ID. A matriz CAMPOS armazena chave, rótulo e tipo de validação. O dicionário MENU relaciona cada opção à descrição e à função correspondente._
+3. **Objeto(s) de conhecimento mobilizado(s):** _Dicionários, pares chave-valor, acesso por chave, lista de dicionários, matriz (lista de listas), busca linear, conversão de tipos e iteração. Cada cadastro é um dicionário porque seus atributos têm nomes próprios e podem ser acessados diretamente, por exemplo gato["nome"], sem depender de uma posição numérica._
+4. **Desvio ou erro encontrado + causa técnica:** _A busca pode falhar quando o ID digitado não contém apenas números ou quando não existe um registro com aquele identificador. A causa pode ser uma entrada inválida ou a ausência do cadastro na lista. O código trata esses casos: isdigit() verifica o formato, int(texto) converte o ID e, se nenhum gato for encontrado, a função exibe uma mensagem de erro e retorna None. Também é necessário respeitar exatamente as chaves dos dicionários: gato["Nome"] é diferente de gato["nome"]._
+5. **Decisão de ajuste + fonte:** _Criar a função buscar_gato() para concentrar a localização pelo ID e retornar o próprio dicionário encontrado. As demais funções (atualizar(), excluir() e adotar()) reutilizam essa busca, evitando repetir a mesma lógica. A matriz CAMPOS também evita escrever separadamente a lógica de leitura de cada atributo.
+Fonte: Downey, Pense em Python, capítulo 11, sobre dicionários; código crud_gatinhos2.py._
 6. **Feedback recebido e o que mudei:** _…_
 7. **Próximo passo:** _…_
 
@@ -553,13 +570,14 @@ Cada ciclo tem sua própria seção abaixo, já com o modelo. Se precisar de esp
 </details>
 
 #### Registro do Ciclo 09 — 21/10
-1. **Desafio do ciclo (em 1 frase):** _…_
-2. **O que implementei (commits / arquivos / links):** _…_
-3. **Objeto(s) de conhecimento mobilizado(s):** _…_
-4. **Desvio ou erro encontrado + causa técnica:** _…_
-5. **Decisão de ajuste + fonte:** _…_
+1. **Desafio do ciclo (em 1 frase):** _Completar as operações do CRUD, permitindo cadastrar, listar, atualizar e excluir gatos, além de registrar adoções._
+2. **O que implementei (commits / arquivos / links):** _No crud_gatinhos2.py, as operações estão organizadas nas funções cadastrar(), listar(), atualizar() e excluir(). Também existe a função adotar(), que registra o nome do adotante. O histórico de commits não foi enviado._
+3. **Objeto(s) de conhecimento mobilizado(s):** _CRUD (Create, Read, Update, Delete); funções; listas e dicionários; busca linear; atualização de valores por chave; remoção de elementos; condicionais e validação de entrada. A função buscar_gato() é reutilizada para localizar o cadastro antes de atualizar, excluir ou adotar._
+4. **Desvio ou erro encontrado + causa técnica:** _Um caso que precisa ser tratado é tentar atualizar, excluir ou adotar um ID inexistente. A função buscar_gato() retorna None quando não encontra o cadastro. Por isso, as funções que dependem da busca verificam if gato is None e encerram a operação com return, evitando tentar acessar chaves de um valor inexistente. Na exclusão, a confirmação também impede remover um cadastro por engano._
+5. **Decisão de ajuste + fonte:** _Reutilizar buscar_gato() em vez de repetir a lógica de procura nas funções de atualização, exclusão e adoção. Depois da busca, verificar se o retorno é None antes de acessar o dicionário.
+Fonte: Downey, Pense em Python, capítulos sobre funções, condicionais, listas e dicionários; código crud_gatinhos2.py._
 6. **Feedback recebido e o que mudei:** _…_
-7. **Próximo passo:** _…_
+7. **Próximo passo:** _Organizar melhor o código em funções com responsabilidades específicas e reduzir a repetição de instruções._
 
 ### 🧩 CAMPO 05 — Registro de Revisão por Pares
 *Adaptação do **Logbook do Time** (Apêndice C) para o CRUD individual. Documento atualizado pelo **revisor**. Cada decisão técnica relevante deve ter associado o objeto de conhecimento correspondente.*
@@ -572,9 +590,9 @@ Cada ciclo tem sua própria seção abaixo, já com o modelo. Se precisar de esp
 
 | | |
 |---|---|
-| **Autor do CRUD revisado** | _nome_ |
-| **Repositório revisado** | _link_ |
-| **Revisor** | _seu nome_ |
+| **Autor do CRUD revisado** | _Mateus Henrique Pina Silva_ |
+| **Repositório revisado** | _[link](https://github.com/mateuspinas/Algoritmos-e-Programa-o/blob/main/CRUD%20ACADEMIA.py)_ |
+| **Revisor** | _Ana Lúcia Mendonça Castelo Branco_ |
 | **Unidade curricular / Semestre** | Algoritmos e Programação · 2026.2 |
 | **Ciclo / data** | _Ciclo 09 · 21/10_ |
 
@@ -582,37 +600,37 @@ Cada ciclo tem sua própria seção abaixo, já com o modelo. Se precisar de esp
 
 | ETAPA DO PROCESSO | RESPONSÁVEL | PRAZO | STATUS | DESVIO / JUSTIFICATIVA |
 |---|---|---|---|---|
-| 1. _…_ | Revisor / Autor | _DD/MM_ | ☐ Concluída ☐ Em andamento ☐ Com desvio | _…_ |
-| 2. _…_ | Revisor / Autor | _DD/MM_ | ☐ Concluída ☐ Em andamento ☐ Com desvio | _…_ |
-| 3. _…_ | Revisor / Autor | _DD/MM_ | ☐ Concluída ☐ Em andamento ☐ Com desvio | _…_ |
-| 4. _…_ | Revisor / Autor | _DD/MM_ | ☐ Concluída ☐ Em andamento ☐ Com desvio | _…_ |
-| 5. _…_ | Revisor / Autor | _DD/MM_ | ☐ Concluída ☐ Em andamento ☐ Com desvio | _…_ |
+| 1. _Acessar o repositório e identificar os arquivos do CRUD_ | Mateus Henrique Pina Silva / Ana Lúcia Mendonça Castelo Branco| _02/12_ | ☐ Concluída ✓ Em andamento ☐ Com desvio | _	Verificar se o repositório e o arquivo principal estavam acessíveis_ |
+| 2. _Ler os requisitos e identificar as operações esperadas_ | Mateus Henrique Pina Silva / Ana Lúcia Mendonça Castelo Branco | _02/12_ | ☐ Concluída ✓ Em andamento ☐ Com desvio | _	Comparar cadastro, consulta, atualização e exclusão com os requisitos_ |
+| 3. _Executar o programa e percorrer o menu_ | Mateus Henrique Pina Silva / Ana Lúcia Mendonça Castelo Branco | _02/12_ | ☐ Concluída ✓ Em andamento ☐ Com desvio | _	Registrar erros de execução ou dificuldades para iniciar o programa_ |
+| 4. _Testar entradas válidas, inválidas e identificadores inexistentes_ | Revisor / Ana Lúcia Mendonça Castelo Branco | _02/12_ | ☐ Concluída ✓ Em andamento ☐ Com desvio | _Verificar validações e mensagens apresentadas_ |
+| 5. _Registrar os achados e devolver feedback ao autor_ | Mateus Henrique Pina Silva / Ana Lúcia Mendonça Castelo Branco | _02/12_ | ☐ Concluída ✓ Em andamento ☐ Com desvio | _Registrar apenas problemas reproduzidos e sugestões objetivas_ |
 
 **5b. ANÁLISE DE INSUMOS E CRITÉRIOS DE QUALIDADE:**
 
 | RECURSO | QTDE PLANEJADA | QTDE UTILIZADA | VARIAÇÃO | JUSTIFICATIVA TÉCNICA |
 |---|---|---|---|---|
-| _…_ | _…_ | _…_ | _…_ | _…_ |
-| _…_ | _…_ | _…_ | _…_ | _…_ |
-| _…_ | _…_ | _…_ | _…_ | _…_ |
+| _Repositório e arquivos do CRUD_ | _1_ | _1_ | _…_ | _	Necessário para ler e executar a solução revisada_ |
+| _Casos de teste_ | _5_ | _5_ | _…_ | _Testar cadastro, listagem, atualização, exclusão e busca de ID inexistente_ |
+| _Requisitos / roteiro da atividade_ | _1_ | _1_ | _…_ | _	Comparar o comportamento do programa com o que foi solicitado_ |
 
 **5c. CONTROLE DE QUALIDADE:**
-- **Critério ou norma técnica:** _…_
-- **A solução atende?** ☐ Sim ☐ Parcialmente ☐ Não
+- **Critério ou norma técnica:** _o CRUD deve permitir executar as operações solicitadas, validar entradas, informar quando um cadastro não existe e impedir alterações indevidas._
+- **A solução atende?** ✓ Sim ☐ Parcialmente ☐ Não
 
 **5d. GESTÃO DE RISCOS:**
-- **Risco:** _…_
-- **Estratégia de mitigação:** _…_
+- **Risco:** _o programa do colega não executar no ambiente disponível ou depender de arquivos/bibliotecas não incluídos no repositório._
+- **Estratégia de mitigação:** _conferir o README e os arquivos necessários, registrar a mensagem de erro e solicitar ao autor instruções para execução. Não concluir que um requisito funciona sem conseguir reproduzi-lo._
 
 **5e. RASTREABILIDADE DAS DECISÕES TÉCNICAS — COM VÍNCULO AO CONTEÚDO:**
 
 | DATA | DECISÃO TÉCNICA | RESP. | OBJETO DE CONHECIMENTO MOBILIZADO | FUNDAMENTAÇÃO / REFERÊNCIA |
 |---|---|---|---|---|
-| _DD/MM/AA_ | _…_ | _…_ | _…_ | _…_ |
-| _DD/MM/AA_ | _…_ | _…_ | _…_ | _…_ |
-| _DD/MM/AA_ | _…_ | _…_ | _…_ | _…_ |
-| _DD/MM/AA_ | _…_ | _…_ | _…_ | _…_ |
-| _DD/MM/AA_ | _…_ | _…_ | _…_ | _…_ |
+| _02/12/2026_ | _	Conferir se os dados são armazenados em estrutura adequada e permanecem associados ao mesmo cadastro_ | _Mateus Henrique Pina Silva_ | _Estruturas de dados_ | _Downey, Pense em Python, capítulos 10 e 11; verificar o código revisado_ |
+| _02/12/2026_ | _Testar a busca por identificador existente e inexistente_ | _Mateus Henrique Pina Silva_ | _	Busca linear e condicionais_ | _Downey, Pense em Python, capítulos 5 e 7; resultado da execução_ |
+| _02/12/2026_ | _Verificar validação de campos obrigatórios_ | _Mateus Henrique Pina Silva_ | _Validação de entrada e laços_ | _Código revisado e casos de teste_ |
+| _02/12/2026_ | _Verificar confirmação antes de excluir um cadastro_ | _Mateus Henrique Pina Silva_ | _Condicionais e regra de negócio_ | _Requisito de exclusão segura_ |
+| _02/12/2026_ | _Devolver ao autor somente problemas reproduzidos e sugestões verificáveis_ | _Mateus Henrique Pina Silva_ | _Teste e qualidade de software_ | _Evidências observadas durante a revisão_ |
 
 > **IMPORTANTE:** Decisão registrada sem objeto de conhecimento associado e sem referência é considerada **não rastreável** e não conta para a avaliação formativa. O vínculo entre processo e conteúdo é obrigatório em todas as decisões relevantes.
 
@@ -628,13 +646,14 @@ Cada ciclo tem sua própria seção abaixo, já com o modelo. Se precisar de esp
 </details>
 
 #### Registro do Ciclo 10 — 28/10
-1. **Desafio do ciclo (em 1 frase):** _…_
-2. **O que implementei (commits / arquivos / links):** _…_
-3. **Objeto(s) de conhecimento mobilizado(s):** _…_
-4. **Desvio ou erro encontrado + causa técnica:** _…_
-5. **Decisão de ajuste + fonte:** _…_
-6. **Feedback recebido e o que mudei:** _…_
-7. **Próximo passo:** _…_
+1. **Desafio do ciclo (em 1 frase):** _Dividir o sistema em funções menores, cada uma responsável por uma tarefa, para facilitar a leitura, os testes e a manutenção do código._
+2. **O que implementei (commits / arquivos / links):** _No crud_gatinhos2.py, separei as responsabilidades em funções auxiliares (ler_valor(), buscar_gato(), situacao() e pedir_adotante()) e funções do CRUD (cadastrar(), listar(), atualizar(), excluir() e adotar()). O menu associa as opções às funções por meio do dicionário MENU._
+3. **Objeto(s) de conhecimento mobilizado(s):** _Modularização, definição e chamada de funções, parâmetros, retorno de valores, escopo de variáveis e reutilização de código. buscar_gato() retorna um dicionário ou None; ler_valor() recebe rótulo, tipo e valor atual; situacao() recebe um dicionário e devolve uma descrição textual._
+4. **Desvio ou erro encontrado + causa técnica:** _Um cuidado importante é o escopo da variável proximo_id: como ela é incrementada dentro de cadastrar(), a função declara global proximo_id. Sem essa declaração, a atribuição seria interpretada como criação de uma variável local e poderia gerar erro ao tentar utilizar o valor anterior. Outro cuidado é verificar o retorno de buscar_gato() antes de acessar as chaves do resultado._
+5. **Decisão de ajuste + fonte:** _Separar o programa em funções de responsabilidade única e reutilizar as funções auxiliares. Isso evita repetir validações e a lógica de busca em diferentes operações.
+Fonte: Downey, Pense em Python, capítulos sobre funções e organização do programa; código crud_gatinhos2.py._
+6. **Feedback recebido e o que mudei:** _Uma melhoria observável na versão enviada é que as operações estão separadas em funções, e o menu chama a função correspondente por meio de MENU._
+7. **Próximo passo:** _Estudar recursividade e compreender a diferença entre uma função que chama a si mesma e um laço de repetição._
 
 ## 🔵 CICLO 11 — 04/11 — Recursividade
 
@@ -650,13 +669,14 @@ Cada ciclo tem sua própria seção abaixo, já com o modelo. Se precisar de esp
 </details>
 
 #### Registro do Ciclo 11 — 04/11
-1. **Desafio do ciclo (em 1 frase):** _…_
-2. **O que implementei (commits / arquivos / links):** _…_
-3. **Objeto(s) de conhecimento mobilizado(s):** _…_
-4. **Desvio ou erro encontrado + causa técnica:** _…_
-5. **Decisão de ajuste + fonte:** _…_
+1. **Desafio do ciclo (em 1 frase):** _Compreender a recursividade, identificando caso base, chamada recursiva e encerramento da execução._
+2. **O que implementei (commits / arquivos / links):** _No código enviado, não há função recursiva implementada. O menu e as validações utilizam laços while, e as coleções são percorridas com for. Portanto, o arquivo comprova o uso de repetição iterativa, mas não comprova uma implementação de recursividade._
+3. **Objeto(s) de conhecimento mobilizado(s):** _Recursividade; caso base; chamada recursiva; pilha de chamadas; diferença entre repetição iterativa (for/`while`) e recursiva. No CRUD atual, o menu utiliza while True e termina com break, em vez de chamar novamente a própria função._
+4. **Desvio ou erro encontrado + causa técnica:** _O desvio é que a versão enviada não utiliza recursividade. A causa técnica observável é a escolha de laços de repetição para manter o menu e validar entradas. Essa solução é suficiente para o comportamento atual e evita criar chamadas recursivas desnecessárias. Não devo afirmar que implementei uma função recursiva se ela não existe no arquivo._
+5. **Decisão de ajuste + fonte:** _Manter o menu com while porque ele precisa repetir uma sequência de opções até que o usuário escolha sair. Para compreender recursividade, posso estudar uma função separada com caso base e chamada recursiva, sem substituir o menu por recursão sem necessidade.
+Fonte: Downey, Pense em Python, conteúdo sobre funções e recursividade; comparação com o laço while presente em crud_gatinhos2.py._
 6. **Feedback recebido e o que mudei:** _…_
-7. **Próximo passo:** _…_
+7. **Próximo passo:** _Revisar a estrutura do programa, os nomes das variáveis e funções, as validações e os possíveis pontos de melhoria antes de finalizar a versão._
 
 ### 🧩 CAMPO 06 — Próximos passos para a defesa
 *AV Qualis — Grupo 3 | Individual | Quinta 26/11, 23h59*
