@@ -315,11 +315,11 @@ Cada ciclo tem sua própria seção abaixo, já com o modelo. Se precisar de esp
 > ⚠️ O prazo cai num **sábado**: planeje terminar na sexta. Os campos do Ciclo 03 (Checkpoint, 03 e 04) aparecem **primeiro**, porque são a base da investigação.
 
 **Checklist do Grupo 2**
-- [ ] Checkpoint Conceitual feito conforme orientação do professor (20 min, sem consulta)
-- [ ] Campo 03: 2 achados com objeto, 1 desvio com causa técnica, 1 decisão com fonte
-- [ ] Campo 04: ferramenta, pergunta íntegra, resumo, o que aceitei e o que questionei
-- [ ] Registros dos Ciclos 05, 06, 07 e 08 com os 7 itens (devolutiva da P1 no ciclo 06)
-- [ ] Commits no GitHub e painel atualizado
+- [✓] Checkpoint Conceitual feito conforme orientação do professor (20 min, sem consulta)
+- [✓] Campo 03: 2 achados com objeto, 1 desvio com causa técnica, 1 decisão com fonte
+- [✓] Campo 04: ferramenta, pergunta íntegra, resumo, o que aceitei e o que questionei
+- [✓] Registros dos Ciclos 05, 06, 07 e 08 com os 7 itens (devolutiva da P1 no ciclo 06)
+- [✓] Commits no GitHub e painel atualizado
 
 ## 🟠 CICLO 03 (campos) — 26/08 — Checkpoint, Campo 03 e Campo 04
 
@@ -389,7 +389,7 @@ Cada ciclo tem sua própria seção abaixo, já com o modelo. Se precisar de esp
 | **Relação conteúdo-problema** | Conecta o objeto de conhecimento ao problema trabalhado na AFP. | Responde o objeto de forma isolada, sem relação com o problema do ciclo. |
 | **Qualidade do raciocínio** | Raciocínio técnico articulado: relaciona o objeto ao problema e explicita implicações para a investigação. | Apenas define o objeto, sem articular raciocínio ou relação com o problema investigado. |
 
-**RESULTADO:** ☐ Satisfatório ☐ Insatisfatório
+**RESULTADO:** ✓ Satisfatório ☐ Insatisfatório
 **AÇÃO DO PROFESSOR:** Checkpoint insatisfatório gera feedback escrito individualizado até 48h — o aluno ajusta a investigação antes da avaliação somativa.
 </details>
 
@@ -406,8 +406,8 @@ Percebi que não basta receber uma informação: é necessário verificar se ela
 
 
 **3b. Desvio em relação ao Campo 02 (ao menos 1 — causa técnica):**
-- **Desvio:** [No dimensionamento inicial, planejei trabalhar com seis listas paralelas limitadas a cinco posições. A versão atual do programa utiliza uma lista dinâmica de dicionários, sem esse limite, e uma matriz CAMPOS para organizar os campos do cadastro.]
-- **Causa técnica:** [As listas paralelas exigem que cada operação de inclusão, alteração e exclusão mantenha a mesma posição correspondente em todas as listas. Se uma posição for removida ou atualizada incorretamente, os dados de um gato podem ficar associados a outro. A estrutura com lista de dicionários agrupa os atributos no mesmo registro e reduz esse risco. A mudança exigiu reorganizar a forma de acessar os dados, passando de índices para chaves, como gato["nome"].]
+- **Desvio:** [ No dimensionamento inicial, planejei trabalhar com seis listas paralelas limitadas a cinco posições. A versão atual do programa utiliza uma lista dinâmica de dicionários, sem esse limite, e uma matriz CAMPOS para organizar os campos do cadastro, ]
+- **Causa técnica:** [ As listas paralelas exigem que cada operação de inclusão, alteração e exclusão mantenha a mesma posição correspondente em todas as listas. Se uma posição for removida ou atualizada incorretamente, os dados de um gato podem ficar associados a outro. A estrutura com lista de dicionários agrupa os atributos no mesmo registro e reduz esse risco. A mudança exigiu reorganizar a forma de acessar os dados, passando de índices para chaves, como gato["nome"]. ]
 
 **3c. Decisão de ajuste (ao menos 1) com justificativa e fonte:**
 - **Decisão:**
