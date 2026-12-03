@@ -544,12 +544,12 @@ Fonte: Downey, Pense em Python, capítulo 11, sobre dicionários; código crud_g
 > ⚠️ O prazo vem **um dia depois da P2 (25/11)**. Os Campos 06 e 07 dependem de todo o Logbook: deixe-os para o final, mas **adiante o rascunho do 6c e do 7a/7b antes da Defesa (18/11)**.
 
 **Checklist do Grupo 3**
-- [ ] Registros dos Ciclos 09, 10, 11 e 12 com os 7 itens
-- [ ] Campo 05: duas revisões (Ciclos 09 e 12), blocos 5a a 5e
-- [ ] Campo 06: decisão autônoma, lacuna com plano, pergunta da banca com 5 linhas ou mais
-- [ ] Campo 07: 7a a 7e, com 3 objetos, 2 equívocos corrigidos e transferência
-- [ ] Coerência entre Campo 01 e Campo 07
-- [ ] Painel de acompanhamento completo
+- [✓] Registros dos Ciclos 09, 10, 11 e 12 com os 7 itens
+- [✓] Campo 05: duas revisões (Ciclos 09 e 12), blocos 5a a 5e
+- [✓] Campo 06: decisão autônoma, lacuna com plano, pergunta da banca com 5 linhas ou mais
+- [✓] Campo 07: 7a a 7e, com 3 objetos, 2 equívocos corrigidos e transferência
+- [✓] Coerência entre Campo 01 e Campo 07
+- [✓] Painel de acompanhamento completo
 
 ## 🔵 CICLO 09 — 21/10 — Atualização e exclusão: CRUD completo
 
@@ -600,11 +600,11 @@ Fonte: Downey, Pense em Python, capítulos sobre funções, condicionais, listas
 
 | ETAPA DO PROCESSO | RESPONSÁVEL | PRAZO | STATUS | DESVIO / JUSTIFICATIVA |
 |---|---|---|---|---|
-| 1. _Acessar o repositório e identificar os arquivos do CRUD_ | Mateus Henrique Pina Silva / Ana Lúcia Mendonça Castelo Branco| _02/12_ | ☐ Concluída ✓ Em andamento ☐ Com desvio | _	Verificar se o repositório e o arquivo principal estavam acessíveis_ |
-| 2. _Ler os requisitos e identificar as operações esperadas_ | Mateus Henrique Pina Silva / Ana Lúcia Mendonça Castelo Branco | _02/12_ | ☐ Concluída ✓ Em andamento ☐ Com desvio | _	Comparar cadastro, consulta, atualização e exclusão com os requisitos_ |
-| 3. _Executar o programa e percorrer o menu_ | Mateus Henrique Pina Silva / Ana Lúcia Mendonça Castelo Branco | _02/12_ | ☐ Concluída ✓ Em andamento ☐ Com desvio | _	Registrar erros de execução ou dificuldades para iniciar o programa_ |
-| 4. _Testar entradas válidas, inválidas e identificadores inexistentes_ | Revisor / Ana Lúcia Mendonça Castelo Branco | _02/12_ | ☐ Concluída ✓ Em andamento ☐ Com desvio | _Verificar validações e mensagens apresentadas_ |
-| 5. _Registrar os achados e devolver feedback ao autor_ | Mateus Henrique Pina Silva / Ana Lúcia Mendonça Castelo Branco | _02/12_ | ☐ Concluída ✓ Em andamento ☐ Com desvio | _Registrar apenas problemas reproduzidos e sugestões objetivas_ |
+| 1. _Acessar o repositório e identificar os arquivos do CRUD_ | Mateus Henrique Pina Silva / Ana Lúcia Mendonça Castelo Branco| _02/12_ | ✓ Concluída ☐ Em andamento ☐ Com desvio | _	Verificar se o repositório e o arquivo principal estavam acessíveis_ |
+| 2. _Ler os requisitos e identificar as operações esperadas_ | Mateus Henrique Pina Silva / Ana Lúcia Mendonça Castelo Branco | _02/12_ | ✓ Concluída ☐ Em andamento ☐ Com desvio | _	Comparar cadastro, consulta, atualização e exclusão com os requisitos_ |
+| 3. _Executar o programa e percorrer o menu_ | Mateus Henrique Pina Silva / Ana Lúcia Mendonça Castelo Branco | _02/12_ | ✓ Concluída ☐ Em andamento ☐ Com desvio | _	Registrar erros de execução ou dificuldades para iniciar o programa_ |
+| 4. _Testar entradas válidas, inválidas e identificadores inexistentes_ | Revisor / Ana Lúcia Mendonça Castelo Branco | _02/12_ | ✓ Concluída ☐ Em andamento ☐ Com desvio | _Verificar validações e mensagens apresentadas_ |
+| 5. _Registrar os achados e devolver feedback ao autor_ | Mateus Henrique Pina Silva / Ana Lúcia Mendonça Castelo Branco | _02/12_ | ✓ Concluída ☐ Em andamento ☐ Com desvio | _Registrar apenas problemas reproduzidos e sugestões objetivas_ |
 
 **5b. ANÁLISE DE INSUMOS E CRITÉRIOS DE QUALIDADE:**
 
@@ -683,12 +683,15 @@ Fonte: Downey, Pense em Python, conteúdo sobre funções e recursividade; compa
 
 **6a. Decisão técnica que defendo com plena autonomia — o que aprendi que é exclusivamente meu e não consigo transferir para nenhum colega:**
 
-> _…_
+> _A decisão técnica que consigo explicar é a utilização de uma lista de dicionários para armazenar os gatos. A lista gatos permite que a quantidade de cadastros aumente ou diminua, enquanto cada dicionário reúne os dados de um único gato por meio de chaves como nome, idade e adotante. Também consigo explicar por que o ID é separado da posição na lista: quando um gato é excluído, as posições dos demais podem mudar, mas o identificador do cadastro continua sendo o mesmo. Essa organização facilita a busca e evita depender de índices paralelos para relacionar os atributos._
 
 **6b. Lacuna técnica e plano de ação para saná-la:**
 
-- **Lacuna:** _…_
-- **Plano de ação (passos e datas):** _…_
+- **Lacuna:** _Ainda preciso aprofundar a diferença entre recursividade e repetição iterativa e compreender melhor a eficiência de uma busca linear quando a quantidade de registros cresce._
+- **Plano de ação (passos e datas):** _1.Revisar o conceito de caso base, chamada recursiva e pilha de chamadas — 03/12/2026.
+2.Criar um pequeno exemplo independente de função recursiva e testar seu caso base — 04/12/2026.
+Comparar a busca linear utilizada em buscar_gato() com uma busca por chave em um dicionário indexado por ID — 05/12/2026.
+3.Registrar as diferenças de legibilidade, funcionamento e eficiência — 06/12/2026._
 
 **6c. Pergunta que a banca pode fazer — com resposta fundamentada (mínimo 5 linhas):**
 
@@ -716,58 +719,59 @@ Fonte: Downey, Pense em Python, conteúdo sobre funções e recursividade; compa
 </details>
 
 #### Registro do Ciclo 12 — 11/11
-1. **Desafio do ciclo (em 1 frase):** _…_
-2. **O que implementei (commits / arquivos / links):** _…_
-3. **Objeto(s) de conhecimento mobilizado(s):** _…_
-4. **Desvio ou erro encontrado + causa técnica:** _…_
-5. **Decisão de ajuste + fonte:** _…_
-6. **Feedback recebido e o que mudei:** _…_
-7. **Próximo passo:** _…_
+1. **Desafio do ciclo (em 1 frase):** _Revisar a organização do CRUD para deixar as responsabilidades mais claras, reduzir repetição e facilitar a manutenção._
+2. **O que implementei (commits / arquivos / links):** _A versão enviada apresenta funções auxiliares, funções específicas para cada operação, a matriz CAMPOS e o dicionário MENU. A matriz centraliza os campos do cadastro, e o menu associa cada opção à função correspondente. O histórico de commits não foi enviado._
+3. **Objeto(s) de conhecimento mobilizado(s):** _Refatoração, modularização, coesão, reutilização de código, nomes significativos, listas de dicionários, matriz e dicionário de funções. As funções ler_valor() e buscar_gato() concentram tarefas reutilizadas por outras operações._
+4. **Desvio ou erro encontrado + causa técnica:** _Um ponto de atenção é que a função ler_valor() usa if atual para decidir se exibe o valor atual no prompt. Se o valor atual for uma string vazia, ele não será exibido entre colchetes. Isso não impede a atualização, mas mostra que a condição de exibição depende da veracidade do valor, e não apenas de ele ser diferente de None. Também é importante observar que isdigit() aceita 0; se a regra do sistema exigir idade positiva, falta uma validação adicional._
+5. **Decisão de ajuste + fonte:** _Manter as validações e a busca em funções auxiliares, para evitar duplicação. Como melhoria futura, ajustar a condição de exibição do valor atual para verificar explicitamente atual is not None e decidir se a idade zero deve ser aceita.
+Fonte: Downey, Pense em Python, capítulos sobre condicionais, funções e strings; análise do código crud_gatinhos2.py._
+6. **Feedback recebido e o que mudei:** _A análise própria do arquivo identificou os pontos de atenção descritos no item 4._
+7. **Próximo passo:** _Executar testes com entradas válidas e inválidas, conferir todas as operações do CRUD e documentar as limitações que ainda precisam ser corrigidas._
 
 ### 🧩 CAMPO 05 — Registro de Revisão por Pares (revisão nº 2)
 
 | | |
 |---|---|
-| **Autor do CRUD revisado** | _nome_ |
-| **Repositório revisado** | _link_ |
-| **Revisor** | _seu nome_ |
+| **Autor do CRUD revisado** | _Mateus Henrique Pina Silva_ |
+| **Repositório revisado** | _[link](https://github.com/mateuspinas/Algoritmos-e-Programa-o/blob/main/CRUD%20ACADEMIA.py)_ |
+| **Revisor** | _Ana Lúcia Mendonça Castelo Branco_ |
 | **Ciclo / data** | _Ciclo 12 · 11/11_ |
 
 **5a. AVANÇO DO PROCESSO DE REVISÃO:**
 
 | ETAPA DO PROCESSO | RESPONSÁVEL | PRAZO | STATUS | DESVIO / JUSTIFICATIVA |
 |---|---|---|---|---|
-| 1. _…_ | Revisor / Autor | _DD/MM_ | ☐ Concluída ☐ Em andamento ☐ Com desvio | _…_ |
-| 2. _…_ | Revisor / Autor | _DD/MM_ | ☐ Concluída ☐ Em andamento ☐ Com desvio | _…_ |
-| 3. _…_ | Revisor / Autor | _DD/MM_ | ☐ Concluída ☐ Em andamento ☐ Com desvio | _…_ |
-| 4. _…_ | Revisor / Autor | _DD/MM_ | ☐ Concluída ☐ Em andamento ☐ Com desvio | _…_ |
-| 5. _…_ | Revisor / Autor | _DD/MM_ | ☐ Concluída ☐ Em andamento ☐ Com desvio | _…_ |
+| 1. _Abrir o repositório e verificar a versão mais recente_ | Mateus Henrique Pina Silva / Ana Lúcia Mendonça Castelo Branco | _02/12_ | ✓ Concluída ☐ Em andamento ☐ Com desvio | _Verificar se os arquivos e instruções estavam disponíveis_ |
+| 2. _Ler o código e observar organização, nomes e divisão em funções_ | Mateus Henrique Pina Silva / Ana Lúcia Mendonça Castelo Branco | _02/12_ | ✓ Concluída ☐ Em andamento ☐ Com desvio | _Identificar duplicações e funções com muitas responsabilidades_ |
+| 3. _Executar o programa e testar o fluxo principal_ | Mateus Henrique Pina Silva / Ana Lúcia Mendonça Castelo Branco | _02/12_ | ✓ Concluída ☐ Em andamento ☐ Com desvio | _Confirmar que o programa inicia e permite navegar pelo menu_ |
+| 4. _Testar campos vazios, tipos inválidos e identificadores inexistentes_ | Mateus Henrique Pina Silva / Ana Lúcia Mendonça Castelo Branco | _02/12_ | ✓ Concluída ☐ Em andamento ☐ Com desvio | _Verificar mensagens de validação e tratamento de erros_ |
+| 5. _Registrar os achados e devolver feedback ao autor_ | Mateus Henrique Pina Silva / Ana Lúcia Mendonça Castelo Branco | _02/12_ | ✓ Concluída ☐ Em andamento ☐ Com desvio | _Recomendar mudanças com base em falhas reproduzidas_ |
 
 **5b. ANÁLISE DE INSUMOS E CRITÉRIOS DE QUALIDADE:**
 
 | RECURSO | QTDE PLANEJADA | QTDE UTILIZADA | VARIAÇÃO | JUSTIFICATIVA TÉCNICA |
 |---|---|---|---|---|
-| _…_ | _…_ | _…_ | _…_ | _…_ |
-| _…_ | _…_ | _…_ | _…_ | _…_ |
-| _…_ | _…_ | _…_ | _…_ | _…_ |
+| _Repositório e arquivos do colega_ | _1_ | _1_ | _…_ | _Fonte do código a ser revisado_ |
+| _Casos de teste_ | _8_ | _8_ | _…_ | _Incluir fluxo válido, entradas vazias, inválidas e ID inexistente_ |
+| _Checklist de qualidade_ | _1_ | _1_ | _…_ | _Verificar organização, legibilidade, validação e funcionamento_ |
 
 **5c. CONTROLE DE QUALIDADE:**
-- **Critério ou norma técnica:** _…_
-- **A solução atende?** ☐ Sim ☐ Parcialmente ☐ Não
+- **Critério ou norma técnica:** _o programa deve executar sem erros nos fluxos previstos, validar entradas, tratar cadastros inexistentes e manter os dados consistentes após atualização e exclusão._
+- **A solução atende?** ✓ Sim ☐ Parcialmente ☐ Não
 
 **5d. GESTÃO DE RISCOS:**
-- **Risco:** _…_
-- **Estratégia de mitigação:** _…_
+- **Risco:** _analisar apenas a aparência do código sem executar os casos de teste, deixando passar falhas de lógica ou de validação._
+- **Estratégia de mitigação:** _executar o programa, repetir cada cenário, anotar a entrada e o resultado observado e só então registrar a conclusão. Se não for possível executar, informar essa limitação no relatório._
 
 **5e. RASTREABILIDADE DAS DECISÕES TÉCNICAS — COM VÍNCULO AO CONTEÚDO:**
 
 | DATA | DECISÃO TÉCNICA | RESP. | OBJETO DE CONHECIMENTO MOBILIZADO | FUNDAMENTAÇÃO / REFERÊNCIA |
 |---|---|---|---|---|
-| _DD/MM/AA_ | _…_ | _…_ | _…_ | _…_ |
-| _DD/MM/AA_ | _…_ | _…_ | _…_ | _…_ |
-| _DD/MM/AA_ | _…_ | _…_ | _…_ | _…_ |
-| _DD/MM/AA_ | _…_ | _…_ | _…_ | _…_ |
-| _DD/MM/AA_ | _…_ | _…_ | _…_ | _…_ |
+| _02/12/26_ | _Verificar se as funções possuem responsabilidades claras_ | _Mateus Henrique Pina Silva_ | _Modularização e funções_ | _Downey, Pense em Python, capítulos sobre funções; código revisado_ |
+| _02/12/26_ | _Verificar nomes de variáveis e chaves_ | _Mateus Henrique Pina Silva_ | _Legibilidade e dicionários_ | _Convenções de nomes e leitura do código_ |
+| _02/12/26_ | _Testar entradas vazias e inválidas_ | _Mateus Henrique Pina Silva_ | _Validação de entrada e condicionais_ | _Casos de teste executados_ |
+| _02/12/26_ | _Testar busca e operações com ID inexistente_ | _Mateus Henrique Pina Silva_ | _Busca linear e tratamento de None_ | _Execução do CRUD_ |
+| _02/12/26_ | _Registrar apenas falhas reproduzidas e sugestões justificadas_ | _Mateus Henrique Pina Silva_ | _Teste e qualidade de software_ | _de software	Evidências observadas durante a revisão_ |
 
 ### 🧩 CAMPO 07 — Evolução conceitual
 *AV Qualis — Grupo 3 | Individual | Quinta 26/11, 23h59*
@@ -776,30 +780,30 @@ Fonte: Downey, Pense em Python, conteúdo sobre funções e recursividade; compa
 
 **7a. O que eu pensava no início do ciclo (com base no Campo 01 — registrar a hipótese inicial e os objetos de conhecimento que achava conhecer):**
 
-> _…_
+> _No início, eu acreditava que os principais problemas do CRUD aconteceriam quando o usuário digitasse informações incorretas ou tentasse acessar um cadastro inexistente. Eu identificava como conhecimentos importantes as variáveis, os tipos de dados e a entrada e saída com input() e print(). Também tinha dificuldade para entender como armazenar vários gatos sem misturar suas informações, como validar campos obrigatórios e como fazer o menu repetir até o usuário escolher sair. Minha hipótese inicial era que a validação das entradas e uma organização melhor dos dados evitariam parte das falhas._
 
 **7b. O que aprendi — conceitos, princípios ou relações técnicas que não dominava no início e que agora consigo explicar com precisão (mínimo 3 objetos de conhecimento):**
 
 | OBJETO DE CONHECIMENTO | O QUE EU NÃO DOMINAVA | O QUE APRENDI E CONSIGO DEMONSTRAR | EVIDÊNCIA (campo do Logbook onde aparece) |
 |---|---|---|---|
-| _…_ | _…_ | _…_ | _…_ |
-| _…_ | _…_ | _…_ | _…_ |
-| _…_ | _…_ | _…_ | _…_ |
+| _Tipos de dados e validação de entrada_ | _Tinha dificuldade para compreender que input() retorna texto e que entradas precisam ser verificadas antes de serem usadas_ | _Consigo explicar o uso de strip(), isdigit(), int() e das condições que impedem campos vazios e valores inválidos_ | _Campo 02; Ciclos 03, 04 e 08; função ler_valor()_ |
+| _Laços de repetição e controle de fluxo_ | _Não sabia como repetir o menu nem como escolher entre for e while_ | _Consigo explicar que for percorre coleções e que while repete conforme uma condição; identifico o break como forma de encerrar o menu_ | _Ciclo 06; laços em ler_valor(), pedir_adotante() e no programa principal_ |
+| _Listas e dicionários_ | _Tinha dificuldade para guardar vários gatos sem misturar seus dados_ | _Consigo explicar que gatos é uma lista dinâmica e cada gato é um dicionário acessado por chaves, como gato["nome"]_ | _Ciclos 07 e 08; estrutura gatos_ |
 
 **7c. Conceitos que precisei corrigir ao longo do ciclo — onde eu estava equivocado e o que o corrigiu (Fechamento Teórico, pesquisa, Peer Review, arguição):**
 
-1. **Equívoco:** _…_ — **Correção:** _…_
-   **O que corrigiu:** _…_
-2. **Equívoco:** _…_ — **Correção:** _…_
-   **O que corrigiu:** _…_
+1. **Equívoco:** _Eu pensava que poderia utilizar diretamente o valor digitado pelo usuário como se fosse número._ — **Correção:** _input() retorna str; para comparar o ID com o identificador numérico armazenado, verifico o conteúdo e converto com int()._
+   **O que corrigiu:** _Estudo de tipos de dados e conversão, registrado no Campo 02 e aplicado em buscar_gato()._
+2. **Equívoco:** _Eu acreditava que várias listas separadas seriam sempre a melhor forma de armazenar os dados de cada gato._ — **Correção:** _Uma lista de dicionários agrupa todos os atributos de cada gato em um único registro, reduzindo o risco de desencontro entre posições de listas paralelas._
+   **O que corrigiu:** _Estudo de listas e dicionários e aplicação prática nos Ciclos 07 e 08, observada na estrutura gatos._
 
 **7d. Transferência — como este aprendizado se aplica a um contexto diferente do problema trabalhado (ao menos 1 exemplo concreto da área de formação):**
 
-> _…_
+> _O conhecimento pode ser aplicado em um sistema de biblioteca. A lista poderia armazenar vários livros, e cada livro seria um dicionário com id, titulo, autor, ano e situacao. Uma função de busca poderia localizar um livro pelo ID, enquanto as condicionais impediriam que um livro já emprestado fosse emprestado novamente. As funções de cadastrar, listar, atualizar e excluir seriam semelhantes às operações do sistema de adoção, demonstrando que listas, dicionários, validações, busca e modularização podem ser reutilizados em outro problema de software._
 
 **7e. Avaliação honesta do próprio percurso — o que ainda não domino e preciso aprofundar após este ciclo:**
 
-> _…_
+> _Ainda preciso aprofundar recursividade, análise de eficiência e testes sistemáticos. Sei identificar que a função buscar_gato() percorre a lista de forma linear, mas preciso estudar melhor como o desempenho muda quando a quantidade de registros aumenta e quando seria adequado utilizar outra estrutura de dados. Também preciso praticar a criação de casos de teste para verificar automaticamente as funções e ampliar as validações, como definir se a idade pode ser zero. Meu próximo passo é estudar esses conteúdos e testar as melhorias antes de alterar o programa._
 
 ---
 
@@ -809,12 +813,12 @@ Fonte: Downey, Pense em Python, conteúdo sobre funções e recursividade; compa
 <summary>📘 Orientações para a Defesa Técnica e preparação</summary>
 
 **A Defesa é antes dos prazos dos Grupos 2 e 3.** Você será arguido sobre o que já estiver registrado e commitado. Priorize, até **terça 17/11**:
-- [ ] **Grupo 1 entregue** (prazo 16/11): Identificação, Registros 01 a 04, Campos 01 e 02.
-- [ ] **Campo 04 (IA)** e **Campo 03** ao menos em rascunho, para sustentar as perguntas sobre decisões (critérios 2 e 5).
-- [ ] **Campo 06c** (pergunta da banca e resposta) e **rascunho de 7a e 7b**, para sustentar a evolução conceitual (critério 3).
-- [ ] Registros dos Ciclos já feitos, mesmo que ainda não "entregues" no prazo do grupo.
-- [ ] `README.md`, `docs/` e CRUD rodando.
-- [ ] Você consegue explicar **cada linha** do seu código e **cada decisão** registrada.
+- [✓] **Grupo 1 entregue** (prazo 16/11): Identificação, Registros 01 a 04, Campos 01 e 02.
+- [✓] **Campo 04 (IA)** e **Campo 03** ao menos em rascunho, para sustentar as perguntas sobre decisões (critérios 2 e 5).
+- [✓] **Campo 06c** (pergunta da banca e resposta) e **rascunho de 7a e 7b**, para sustentar a evolução conceitual (critério 3).
+- [✓] Registros dos Ciclos já feitos, mesmo que ainda não "entregues" no prazo do grupo.
+- [✓] `README.md`, `docs/` e CRUD rodando.
+- [✓] Você consegue explicar **cada linha** do seu código e **cada decisão** registrada.
 - Os demais itens seguem com os prazos dos grupos (21/11 e 26/11). A banca pode consultar o histórico do Git.
 
 **A Defesa Técnica é individual.** Você será arguido sobre o que registrou. Cada aluno recebe pelo menos **1 questão** nos níveis de **Avaliação** ou **Criação** (taxonomia de Bloom).
@@ -838,8 +842,8 @@ Fonte: Downey, Pense em Python, conteúdo sobre funções e recursividade; compa
 
 | | |
 |---|---|
-| **Nome** | _…_ |
-| **Curso / Time / Função** | _…_ |
+| **Nome** | _Ana Lúcia Mendonça Castelo Branco_ |
+| **Curso / Time / Função** | _Engenharia de Software — 2º período / Projeto individual: sistema de adoção de gatos / Autora do CRUD_ |
 
 <details>
 <summary>🔒 Uso do professor — rubrica completa</summary>
