@@ -1,162 +1,167 @@
 # ============================================================
-# SISTEMA DE ADOÇÃO DE GATOS RESGATADOS (versão resumida)
-# Utiliza variáveis, if/elif/else, while e for.
-# Não utiliza isdigit(), upper(), range() ou funções próprias.
-# Capacidade: 5 gatos (posição 1 a 5). Vaga livre = nome vazio.
-# Gato disponível = adotante vazio.
+# SISTEMA DE ADOÇÃO DE GATOS RESGATADOS - ETAPA 2 (REFATORADO)
+# Estruturas dinâmicas utilizadas:
+#   - LISTA de DICIONÁRIOS : cada gato é um dicionário; a lista cresce
+#                            e diminui dinamicamente (sem limite de 5).
+#   - DICIONÁRIO           : mapa de ações do menu -> função.
+#   - MATRIZ (lista de listas): campos do cadastro [chave, rótulo, tipo].
 # ============================================================
 
-nomes = ["", "", "", "", ""]
-idades = ["", "", "", "", ""]
-sexos = ["", "", "", "", ""]
-cores = ["", "", "", "", ""]
-locais = ["", "", "", "", ""]
-adotantes = ["", "", "", "", ""]
+gatos = []          # lista dinâmica de dicionários
+proximo_id = 1      # identificador único de cada gato
+
+# Matriz: cada linha = [chave, rótulo, tipo de validação]
+CAMPOS = [
+    ["nome",  "Nome",         "texto"],
+    ["idade", "Idade (anos)", "numero"],
+    ["sexo",  "Sexo (M/F)",   "sexo"],
+    ["cor",   "Cor",          "texto"],
+    ["local", "Local onde foi encontrado", "texto"],
+]
+
+
+# ---------------------- FUNÇÕES AUXILIARES ----------------------
+def ler_valor(rotulo, tipo, atual=None):
+    """Lê e valida um valor. Se 'atual' existir, Enter mantém o valor."""
+    while True:
+        texto = input(f"{rotulo}" + (f" [{atual}]" if atual else "") + ": ").strip()
+
+        if texto == "" and atual is not None:
+            return atual
+        if texto == "":
+            print("Erro: o campo não pode ficar vazio.")
+            continue
+
+        if tipo == "numero":
+            if not texto.isdigit():
+                print("Erro: digite apenas números.")
+                continue
+        elif tipo == "sexo":
+            texto = texto.upper()
+            if texto not in ["M", "F"]:
+                print("Erro: digite M ou F.")
+                continue
+        return texto
+
+
+def buscar_gato():
+    """Pede um ID e devolve o dicionário do gato (ou None)."""
+    texto = input("Digite o ID do gato: ").strip()
+    if texto.isdigit():
+        for gato in gatos:
+            if gato["id"] == int(texto):
+                return gato
+    print("Erro: não existe gato com esse ID.")
+    return None
+
+
+def situacao(gato):
+    if gato["adotante"] == "":
+        return "DISPONÍVEL para adoção"
+    return "JÁ ADOTADO por " + gato["adotante"]
+
+
+def pedir_adotante():
+    while True:
+        nome = input("Nome do adotante: ").strip()
+        if nome != "":
+            return nome
+        print("Erro: informe o nome do adotante.")
+
+
+# --------------------------- CRUD -------------------------------
+def cadastrar():
+    global proximo_id
+    gato = {"id": proximo_id, "adotante": ""}
+    print(f"--- Novo cadastro (ID {proximo_id}) ---")
+    for chave, rotulo, tipo in CAMPOS:
+        gato[chave] = ler_valor(rotulo, tipo)
+    gatos.append(gato)
+    proximo_id += 1
+    print("Gato cadastrado com sucesso! ID:", gato["id"])
+
+
+def listar():
+    if len(gatos) == 0:
+        print("Nenhum gato cadastrado.")
+        return
+    for gato in gatos:
+        print()
+        print("Cadastro ID", gato["id"])
+        for chave, rotulo, tipo in CAMPOS:
+            print(f"  {rotulo}: {gato[chave]}")
+        print("  Situação:", situacao(gato))
+
+
+def atualizar():
+    gato = buscar_gato()
+    if gato is None:
+        return
+    print("Deixe em branco (Enter) para manter o valor atual.")
+    for chave, rotulo, tipo in CAMPOS:
+        gato[chave] = ler_valor(rotulo, tipo, gato[chave])
+
+    while True:
+        opc = input("Situação 1-Disponível, 2-Adotado (Enter mantém): ").strip()
+        if opc == "":
+            break
+        if opc == "1":
+            gato["adotante"] = ""
+            break
+        if opc == "2":
+            if gato["adotante"] == "":
+                gato["adotante"] = pedir_adotante()
+            break
+        print("Erro: digite 1 ou 2.")
+    print("Cadastro atualizado com sucesso!")
+
+
+def excluir():
+    gato = buscar_gato()
+    if gato is None:
+        return
+    confirma = input(f"Excluir o gato {gato['nome']}? (S/N): ").strip().upper()
+    if confirma == "S":
+        gatos.remove(gato)
+        print("Cadastro excluído com sucesso!")
+    else:
+        print("Exclusão cancelada.")
+
+
+def adotar():
+    gato = buscar_gato()
+    if gato is None:
+        return
+    if gato["adotante"] != "":
+        print(f"Erro: {gato['nome']} já foi adotado por {gato['adotante']}.")
+        return
+    gato["adotante"] = pedir_adotante()
+    print(f"Adoção registrada! {gato['nome']} agora tem um lar.")
+
+
+# ------------------------ PROGRAMA PRINCIPAL --------------------
+# Dicionário (mapa): opção do menu -> [descrição, função]
+MENU = {
+    "1": ["Cadastrar gato", cadastrar],
+    "2": ["Listar gatos cadastrados", listar],
+    "3": ["Atualizar cadastro", atualizar],
+    "4": ["Excluir cadastro", excluir],
+    "5": ["Registrar adoção", adotar],
+    "6": ["Sair do sistema", None],
+}
 
 print("=== SISTEMA DE ADOÇÃO DE GATOS ===")
 
 while True:
-    print()
-    print("------------- MENU -------------")
-    print("1. Cadastrar gato")
-    print("2. Listar gatos cadastrados")
-    print("3. Atualizar cadastro")
-    print("4. Excluir cadastro")
-    print("5. Registrar adoção")
-    print("6. Sair do sistema")
-    opcao = input("Escolha uma opção: ")
+    print("\n------------- MENU -------------")
+    for numero, item in MENU.items():
+        print(f"{numero}. {item[0]}")
+    opcao = input("Escolha uma opção: ").strip()
 
     if opcao == "6":
         print("Encerrando o sistema. Obrigado por ajudar os gatinhos!")
         break
-
-    elif opcao == "1" or opcao == "2" or opcao == "3" or opcao == "4" or opcao == "5":
-        escolhido = ""
-        feito = False
-        if opcao == "3" or opcao == "4" or opcao == "5":
-            escolhido = input("Digite o número do cadastro (1 a 5): ")
-
-        # Percorre os cinco cadastros (o número é tratado como texto)
-        for numero in "12345":
-            i = int(numero) - 1
-
-            # ---------- 2. LISTAR ----------
-            if opcao == "2" and nomes[i] != "":
-                feito = True
-                print()
-                print("Cadastro nº " + numero)
-                print("  Nome: " + nomes[i])
-                print("  Idade: " + idades[i] + " ano(s)")
-                print("  Sexo: " + sexos[i])
-                print("  Cor: " + cores[i])
-                print("  Encontrado em: " + locais[i])
-                if adotantes[i] == "":
-                    print("  Situação: DISPONÍVEL para adoção")
-                else:
-                    print("  Situação: JÁ ADOTADO por " + adotantes[i])
-
-            # ---------- 1. CADASTRAR / 3. ATUALIZAR (mesmo bloco) ----------
-            elif (opcao == "1" and nomes[i] == "" and feito == False) or (opcao == "3" and escolhido == numero and nomes[i] != ""):
-                feito = True
-                criando = nomes[i] == ""
-                if criando:
-                    print("--- Novo cadastro (número " + numero + ") ---")
-                else:
-                    print("Deixe em branco (Enter) para manter o valor atual.")
-
-                novo = input("Nome [" + nomes[i] + "]: ")
-                while novo == "" and criando:
-                    print("Erro: o nome não pode ficar vazio.")
-                    novo = input("Nome: ")
-                if novo != "":
-                    nomes[i] = novo
-
-                ok = False
-                while ok == False:
-                    novo = input("Idade [" + idades[i] + "]: ")
-                    ok = novo != "" or criando == False
-                    for letra in novo:
-                        if letra < "0" or letra > "9":
-                            ok = False
-                    if ok == False:
-                        print("Erro: digite apenas números.")
-                if novo != "":
-                    idades[i] = novo
-
-                ok = False
-                while ok == False:
-                    novo = input("Sexo M/F [" + sexos[i] + "]: ")
-                    if novo == "m":
-                        novo = "M"
-                    elif novo == "f":
-                        novo = "F"
-                    ok = novo == "M" or novo == "F" or (novo == "" and criando == False)
-                    if ok == False:
-                        print("Erro: digite M ou F.")
-                if novo != "":
-                    sexos[i] = novo
-
-                novo = input("Cor [" + cores[i] + "]: ")
-                if novo != "":
-                    cores[i] = novo
-
-                novo = input("Local [" + locais[i] + "]: ")
-                if novo != "":
-                    locais[i] = novo
-
-                ok = False
-                while ok == False:
-                    novo = input("Situação 1-Disponível, 2-Adotado: ")
-                    ok = novo == "1" or novo == "2" or (novo == "" and criando == False)
-                    if ok == False:
-                        print("Erro: digite 1 ou 2.")
-                if novo == "1":
-                    adotantes[i] = ""
-                elif novo == "2":
-                    while adotantes[i] == "":
-                        adotantes[i] = input("Nome do adotante: ")
-                        if adotantes[i] == "":
-                            print("Erro: informe o nome do adotante.")
-
-                if criando:
-                    print("Gato cadastrado com sucesso! Número: " + numero)
-                else:
-                    print("Cadastro atualizado com sucesso!")
-
-            # ---------- 4. EXCLUIR / 5. REGISTRAR ADOÇÃO ----------
-            elif (opcao == "4" or opcao == "5") and escolhido == numero and nomes[i] != "":
-                feito = True
-
-                if opcao == "4":
-                    confirma = input("Excluir o gato " + nomes[i] + "? (S/N): ")
-                    if confirma == "S" or confirma == "s":
-                        nomes[i] = ""
-                        idades[i] = ""
-                        sexos[i] = ""
-                        cores[i] = ""
-                        locais[i] = ""
-                        adotantes[i] = ""
-                        print("Cadastro excluído com sucesso!")
-                    else:
-                        print("Exclusão cancelada.")
-
-                elif adotantes[i] != "":
-                    print("Erro: " + nomes[i] + " já foi adotado por " + adotantes[i] + ".")
-                else:
-                    while adotantes[i] == "":
-                        adotantes[i] = input("Nome do adotante: ")
-                        if adotantes[i] == "":
-                            print("Erro: informe o nome do adotante.")
-                    print("Adoção registrada! " + nomes[i] + " agora tem um lar.")
-
-        # ---------- MENSAGENS FINAIS ----------
-        if feito == False:
-            if opcao == "1":
-                print("Erro: limite de 5 gatos atingido. Exclua um cadastro para abrir vaga.")
-            elif opcao == "2":
-                print("Nenhum gato cadastrado.")
-            else:
-                print("Erro: não existe cadastro com o número informado.")
-
+    elif opcao in MENU:
+        MENU[opcao][1]()
     else:
         print("Erro: opção inválida! Escolha um número de 1 a 6.")
